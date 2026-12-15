@@ -1,6 +1,6 @@
 # RIASO — Rapid And Intelligent Analyzer for Spatial Omics
 
-RIASO provides ultrafast preprocessing, visualization, clustering, cell annotation and gene enrichment for spatial transcriptomics data. Its Rust core handles GEF/GEM (Stereo-seq) and h5ad (Scanpy) inputs.
+RIASO provides ultrafast preprocessing, visualization, clustering, cell annotation and gene enrichment for spatial transcriptomics data. Its Rust core handles GEF/GEM (Stereo-seq) and h5ad (Scanpy) inputs. This project is supported by [Lifexio Biosciences](https://lifexio.com).
 
 The CLI runs the whole analysis chain in one command. For fine-grained control, the Python bindings expose the same steps with every parameter available.
 
