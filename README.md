@@ -38,34 +38,31 @@ The CLI runs the whole analysis chain in one command. For fine-grained control, 
 
 ## Features
 
-The benchmark uses a 2,931-spot × 27,154-gene mouse brain slice, comparing riaso with scanpy, stereopy, Seurat and Giotto.
+The benchmark uses the E16.5_E1S1.MOSTA mouse embryo Stereo-seq sample (121,767 observations × 28,204 genes). Values are reported as mean ± sample standard deviation across five single-threaded runs. A dash indicates no separate timing.
 
 riaso is substantially faster (all times in seconds):
 
 | Step | riaso | scanpy | stereopy | Seurat | Giotto |
 | --- | --- | --- | --- | --- | --- |
-| Read | 1.03 | 3.02 | 2.45 | 10.67 | 13.65 |
-| QC | 0.05 | 0.68 | 1.45 | 0.66 | – (merged into filter) |
-| Filter | 0.24 | 0.33 | 0.61 | 0.75 | 0.57 |
-| Normalize + log1p | 0.03 | 13.48 | 0.25 | 2.28 | 4.68 |
-| HVG | 0.06 | 2.25 | 1.48 | 2.85 | 0.75 |
-| Scale | 0.29 | 0.67 | 0.62 | 0.50 | 6.41 |
-| PCA | 6.95 | 11.01 | 0.52 | 1.01 | 7.79 |
-| Neighbors | 0.16 | 22.32 | 10.45 | 0.67 | 0.58 |
-| UMAP | 1.39 | 5.94 | 4.35 | 5.71 | 6.21 |
-| Clustering | 0.02 | 5.42 | 0.55 | 0.27 | 3.35 |
-| Marker genes | 1.69 | 9.42 | 5.95 | 370.9 | 157.2 |
-| Total | ≈12 | ≈75 | ≈29 | ≈396 | ≈201 |
+| Read | 13.38 ± 1.62 | 23.49 ± 3.78 | 32.26 ± 6.50 | 206.74 ± 24.85 | 208.03 ± 27.13 |
+| HVG | 3.31 ± 0.10 | 18.29 ± 4.00 | 13.62 ± 0.73 | 29.59 ± 5.32 | 31.35 ± 3.87 |
+| Scale | 21.71 ± 3.15 | 27.98 ± 6.34 | 44.14 ± 7.65 | 12.88 ± 1.55 | Included in PCA |
+| PCA | 23.35 ± 3.58 | 58.23 ± 16.79 | 29.94 ± 8.15 | 80.00 ± 9.11 | 83.68 ± 10.06 |
+| Neighbors | 5.10 ± 0.18 | 99.42 ± 25.86 | 80.78 ± 37.69 | 31.81 ± 4.13 | 334.75 ± 33.18 |
+| UMAP | 52.34 ± 0.75 | 129.40 ± 29.97 | 137.84 ± 41.09 | 183.94 ± 20.60 | 161.81 ± 12.70 |
+| Clustering | 5.63 ± 1.04 | 191.43 ± 41.50 | 53.98 ± 14.68 | 1084.72 ± 169.94 | 235.80 ± 12.37 |
+| Marker genes | 31.56 ± 3.45 | 16.96 ± 2.79 | 101.03 ± 26.35 | 1125.74 ± 218.19 | 357.24 ± 35.68 |
+| Total | 156.39 ± 8.44 | 565.21 ± 64.13 | 493.60 ± 136.57 | 2755.42 ± 389.42 | 1412.66 ± 129.31 |
 
 Peak memory usage is also lower:
 
 | Tool | Peak memory (GB) | Stage of peak memory |
 | --- | --- | --- |
-| riaso | 1.67 | marker |
-| scanpy | 2.00 | scale / marker |
-| stereopy | 2.14 | marker |
-| Giotto | 3.75 | marker |
-| Seurat | 4.11 | marker |
+| riaso | 18.8630 ± 0.0158 | scale |
+| scanpy | 43.7716 ± 0.0380 | scale |
+| stereopy | 34.8562 ± 0.0004 | scale |
+| Giotto | 37.4124 ± 0.1881 | marker |
+| Seurat | 399.2473 ± 0.3586 | marker |
 
 ## riaso
 
